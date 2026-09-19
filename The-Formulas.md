@@ -36,10 +36,9 @@ The formula installs the `cli` extra, not the bare package, which is why `rich`,
 `prompt_toolkit` and `pygments` appear as resources next to `httpx` and its
 transitive dependencies.
 
-It carries no `typing-extensions` resource, and that is deliberate rather than an
-oversight. `anyio` requires it only below Python 3.13, and this formula is on
-`python@3.13`, so the marker is false and the dependency does not exist for this
-build. Regenerating resources on an older interpreter will silently add it back.
+It carries a `typing-extensions` resource because `anyio` requires it even on
+Python 3.13 in some configurations. Regenerating resources on a different
+interpreter version may change the dependency set.
 
 ## texastoast
 
